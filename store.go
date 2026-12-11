@@ -145,9 +145,10 @@ type Store interface {
 	// marks a running job for cancellation. Terminal jobs return
 	// ErrInvalidTransition.
 	RequestCancel(context.Context, JobID, time.Time) (Job, error)
-	// RecoverAttempt returns a running job whose observed attempt expired to
-	// pending (or canceled when requested). The attempt ID, fence, and
-	// observed deadline must all still be current.
+	// RecoverAttempt recovers a running job whose observed attempt expired.
+	// It cancels the job when requested, returns it to pending if attempts
+	// remain, or fails it with code attempt_expired when the limit is reached.
+	// The attempt ID, fence, and observed deadline must all still be current.
 	RecoverAttempt(context.Context, RecoverAttemptRequest) (Job, error)
 	// ListRecoveryCandidates returns up to limit running attempts whose
 	// heartbeat deadline is at or before the given time, ordered by deadline

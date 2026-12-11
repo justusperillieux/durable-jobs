@@ -158,7 +158,7 @@ func RequestCancel(job jobs.Job, requestedAt time.Time) (jobs.Job, error) {
 	return job, nil
 }
 
-// RecoverAttempt transitions a still-current expired attempt back to its job state.
+// RecoverAttempt transitions the job of a still-current expired attempt.
 func RecoverAttempt(attempt jobs.Attempt, job jobs.Job, request jobs.RecoverAttemptRequest) (jobs.Job, error) {
 	if attempt.Job.Attempt != job.Attempt || attempt.FencingToken != request.FencingToken {
 		return jobs.Job{}, jobs.ErrStaleAttempt
@@ -176,6 +176,13 @@ func RecoverAttempt(attempt jobs.Attempt, job jobs.Job, request jobs.RecoverAtte
 	AdvanceUpdatedAt(&job, recoveredAt)
 	if job.CancellationRequested {
 		job.State = jobs.StateCanceled
+	} else if job.Attempt >= job.Retry.MaxAttempts {
+		job.State = jobs.StateFailed
+		job.LastFailure = &jobs.Failure{
+			Code:      "attempt_expired",
+			Message:   "attempt heartbeat expired",
+			Retryable: true,
+		}
 	} else {
 		job.State = jobs.StatePending
 		job.AvailableAt = recoveredAt
