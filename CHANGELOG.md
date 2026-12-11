@@ -8,6 +8,8 @@ While the major version is `0`, a minor release may break the API.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-11
+
 ### Fixed
 
 - Recovery fails jobs whose expired attempt exhausted `MaxAttempts` and
