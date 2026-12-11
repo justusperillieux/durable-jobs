@@ -7,8 +7,8 @@ import (
 	"sort"
 	"time"
 
-	coordination "github.com/justusschock/distributed-coordination"
-	reconciliation "github.com/justusschock/reconciliation"
+	coordination "github.com/justusperillieux/distributed-coordination"
+	reconciliation "github.com/justusperillieux/reconciliation"
 )
 
 // RecoverySpec bounds the number of expired attempts recovered in one plan.

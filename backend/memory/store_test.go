@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	jobs "github.com/justusschock/durable-jobs"
-	"github.com/justusschock/durable-jobs/storetest"
+	jobs "github.com/justusperillieux/durable-jobs"
+	"github.com/justusperillieux/durable-jobs/storetest"
 )
 
 var _ jobs.Catalog = (*Store)(nil)

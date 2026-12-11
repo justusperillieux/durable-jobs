@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	coordination "github.com/justusschock/distributed-coordination"
-	jobs "github.com/justusschock/durable-jobs"
-	reconciliation "github.com/justusschock/reconciliation"
+	coordination "github.com/justusperillieux/distributed-coordination"
+	jobs "github.com/justusperillieux/durable-jobs"
+	reconciliation "github.com/justusperillieux/reconciliation"
 )
 
 var _ reconciliation.Adapter[jobs.RecoverySpec, jobs.RecoveryObserved, jobs.RecoveryAction, jobs.RecoveryAction] = jobs.RecoveryAdapter{}

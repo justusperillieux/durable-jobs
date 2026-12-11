@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"reflect"
 
-	messaging "github.com/justusschock/messaging"
+	messaging "github.com/justusperillieux/messaging"
 )
 
 // Client exposes durable job submission and cancellation operations.

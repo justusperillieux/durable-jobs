@@ -54,14 +54,14 @@ No behaviour is added or changed before the documents that govern it say so.
 
 The repository holds two Go modules.
 
-- `.` (module `github.com/justusschock/durable-jobs`, package `jobs`): job
+- `.` (module `github.com/justusperillieux/durable-jobs`, package `jobs`): job
   model, `Store`, `Catalog` and `ScheduleStore` contracts, `DurableClient`,
   `Worker`, `Scheduler`, recovery engine, sentinel errors, lifecycle events.
 - `backend/memory/`: mutex-backed in-memory store for tests and local use.
 - `backend/bolt/`: crash-safe bbolt store; owns the bbolt persistence format
   (versioned JSON envelopes).
 - `backend/postgres/` (nested module
-  `github.com/justusschock/durable-jobs/backend/postgres`): PostgreSQL
+  `github.com/justusperillieux/durable-jobs/backend/postgres`): PostgreSQL
   store and embedded SQL migrations (`migrations/NNNN_*.sql`, append-only).
   Its `go.mod` replaces the core module with `../..` for development.
 - `storetest/`: contract suites (`Run`, `RunCatalog`, `RunSchedule`) every

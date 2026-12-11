@@ -9,11 +9,11 @@ import (
 	"testing/synctest"
 	"time"
 
-	coordinationmemory "github.com/justusschock/distributed-coordination/memory"
-	jobs "github.com/justusschock/durable-jobs"
-	"github.com/justusschock/durable-jobs/backend/memory"
-	messaging "github.com/justusschock/messaging"
-	reconciliation "github.com/justusschock/reconciliation"
+	coordinationmemory "github.com/justusperillieux/distributed-coordination/memory"
+	jobs "github.com/justusperillieux/durable-jobs"
+	"github.com/justusperillieux/durable-jobs/backend/memory"
+	messaging "github.com/justusperillieux/messaging"
+	reconciliation "github.com/justusperillieux/reconciliation"
 )
 
 // The tests in this file run the real memory store, the real in-memory
