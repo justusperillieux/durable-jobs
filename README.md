@@ -17,8 +17,9 @@ single process with an embedded database to many replicas sharing PostgreSQL.
 - Retries with bounded exponential backoff (`RetryPolicy`, `RetryDelay`);
   handler panics and missing handlers are recorded as non-retryable failures.
 - Cooperative cancellation of pending and running jobs.
-- `NewRecoveryEngine`: returns expired attempts to their queue through a
-  fenced compare-and-swap, built on `reconciliation`.
+- `NewRecoveryEngine`: recovers expired attempts through a fenced
+  compare-and-swap, built on `reconciliation`. It requeues jobs with attempts
+  left and fails jobs that reached their attempt limit.
 - `Scheduler`: one-shot and fixed-interval schedules with idempotent
   occurrence IDs and revision-fenced cursors.
 - Dependency workflows (`DependsOn`): a job runs only after its prerequisites

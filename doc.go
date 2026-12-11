@@ -7,7 +7,7 @@
 // [Wakeup] for the job's queue. A [Worker] claims ready jobs under a
 // coordination lease whose fencing token guards every later heartbeat,
 // completion, and failure, so a worker that lost its lease can never commit
-// a result. [NewRecoveryEngine] returns expired attempts to their queue, and a
+// a result. [NewRecoveryEngine] recovers expired attempts, and a
 // [Scheduler] enqueues due [Schedule] occurrences idempotently.
 //
 // Time comes from a caller-supplied [Clock]; worker polling and heartbeats use

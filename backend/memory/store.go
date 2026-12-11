@@ -275,7 +275,7 @@ func (store *Store) RequestCancel(ctx context.Context, id jobs.JobID, requestedA
 	return cloneJob(job), nil
 }
 
-// RecoverAttempt returns a currently fenced, expired attempt's job to pending state.
+// RecoverAttempt recovers the job of a currently fenced, expired attempt.
 func (store *Store) RecoverAttempt(ctx context.Context, request jobs.RecoverAttemptRequest) (jobs.Job, error) {
 	if err := ctx.Err(); err != nil {
 		return jobs.Job{}, err

@@ -363,6 +363,37 @@ func Run(t *testing.T, factory func(t *testing.T) jobs.Store) {
 		}
 	})
 
+	// FR-JOBS-08, FR-JOBS-10
+	t.Run("expired final attempt fails the job", func(t *testing.T) {
+		ctx := context.Background()
+		store := factory(t)
+		parent := newJob("expired-final", "queue", now(0))
+		parent.Retry.MaxAttempts = 1
+		child := newJob("expired-dependent", "queue", now(0))
+		child.DependsOn = []jobs.JobID{parent.ID}
+		create(t, store, parent)
+		create(t, store, child)
+
+		attempt := claimOne(t, store, "queue", now(1), 1)
+		recovered, err := store.RecoverAttempt(ctx, jobs.RecoverAttemptRequest{
+			AttemptID: attempt.ID, FencingToken: attempt.FencingToken,
+			HeartbeatDeadline: attempt.HeartbeatDeadline,
+			RecoveredAt:       now(3),
+		})
+		if err != nil {
+			t.Fatalf("RecoverAttempt() error = %v", err)
+		}
+		if recovered.State != jobs.StateFailed || recovered.LastFailure == nil || recovered.LastFailure.Code != "attempt_expired" {
+			t.Fatalf("RecoverAttempt() = %#v, want failed job with code attempt_expired", recovered)
+		}
+		if got := get(t, store, child.ID); got.State != jobs.StateFailed || got.LastFailure == nil || got.LastFailure.Code != "dependency_failed" {
+			t.Fatalf("dependent = %#v, want failed job with code dependency_failed", got)
+		}
+		if _, err := store.ClaimReady(ctx, claim("queue", now(4), 2)); !errors.Is(err, jobs.ErrNoReadyJob) {
+			t.Fatalf("ClaimReady() after final attempt expired error = %v, want ErrNoReadyJob", err)
+		}
+	})
+
 	// FR-JOBS-08
 	t.Run("recovery before expiry", func(t *testing.T) {
 		store := factory(t)
