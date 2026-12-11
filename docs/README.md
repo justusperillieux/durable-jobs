@@ -28,3 +28,4 @@ records (ADRs) state *how and why*. The process is described in
 | [ADR-0010](adr/0010-testing-strategy.md) | Testing strategy | Accepted |
 | [ADR-0011](adr/0011-recovery-and-schedules-as-idempotent-reconciliation.md) | Recovery and schedules as idempotent, fenced reconciliation | Accepted |
 | [ADR-0012](adr/0012-bound-recovery-by-the-attempt-limit.md) | Bound recovery by the attempt limit | Accepted |
+| [ADR-0013](adr/0013-classify-nonretryable-handler-errors.md) | Classify non-retryable handler errors | Proposed |
