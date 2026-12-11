@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	jobs "github.com/justusschock/durable-jobs"
-	boltjobs "github.com/justusschock/durable-jobs/backend/bolt"
-	messaging "github.com/justusschock/messaging"
+	jobs "github.com/justusperillieux/durable-jobs"
+	boltjobs "github.com/justusperillieux/durable-jobs/backend/bolt"
+	messaging "github.com/justusperillieux/messaging"
 )
 
 // FR-JOBS-15

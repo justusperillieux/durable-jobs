@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	jobs "github.com/justusschock/durable-jobs"
+	jobs "github.com/justusperillieux/durable-jobs"
 )
 
 // FR-JOBS-01

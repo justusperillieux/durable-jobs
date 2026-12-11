@@ -9,10 +9,10 @@ import (
 	"testing/synctest"
 	"time"
 
-	coordination "github.com/justusschock/distributed-coordination"
-	coordinationmemory "github.com/justusschock/distributed-coordination/memory"
-	jobs "github.com/justusschock/durable-jobs"
-	messaging "github.com/justusschock/messaging"
+	coordination "github.com/justusperillieux/distributed-coordination"
+	coordinationmemory "github.com/justusperillieux/distributed-coordination/memory"
+	jobs "github.com/justusperillieux/durable-jobs"
+	messaging "github.com/justusperillieux/messaging"
 )
 
 const workerTestTimeout = 500 * time.Millisecond

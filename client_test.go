@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	coordination "github.com/justusschock/distributed-coordination"
-	jobs "github.com/justusschock/durable-jobs"
-	"github.com/justusschock/durable-jobs/backend/memory"
-	messaging "github.com/justusschock/messaging"
+	coordination "github.com/justusperillieux/distributed-coordination"
+	jobs "github.com/justusperillieux/durable-jobs"
+	"github.com/justusperillieux/durable-jobs/backend/memory"
+	messaging "github.com/justusperillieux/messaging"
 )
 
 var _ jobs.Client = (*jobs.DurableClient)(nil)

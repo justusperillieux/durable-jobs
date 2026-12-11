@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	jobs "github.com/justusschock/durable-jobs"
-	"github.com/justusschock/durable-jobs/backend/memory"
+	jobs "github.com/justusperillieux/durable-jobs"
+	"github.com/justusperillieux/durable-jobs/backend/memory"
 )
 
 // FR-JOBS-10

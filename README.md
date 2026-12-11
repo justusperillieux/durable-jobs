@@ -33,9 +33,9 @@ single process with an embedded database to many replicas sharing PostgreSQL.
 ## Installation
 
 ```sh
-go get github.com/justusschock/durable-jobs@latest
+go get github.com/justusperillieux/durable-jobs@latest
 # optional, PostgreSQL store (separate module, pulls in pgx):
-go get github.com/justusschock/durable-jobs/backend/postgres@latest
+go get github.com/justusperillieux/durable-jobs/backend/postgres@latest
 ```
 
 Requires Go 1.25 or newer. The PostgreSQL store requires PostgreSQL 12 or
@@ -53,10 +53,10 @@ import (
 	"fmt"
 	"time"
 
-	coordinationmemory "github.com/justusschock/distributed-coordination/memory"
-	jobs "github.com/justusschock/durable-jobs"
-	"github.com/justusschock/durable-jobs/backend/memory"
-	messagingmemory "github.com/justusschock/messaging/memory"
+	coordinationmemory "github.com/justusperillieux/distributed-coordination/memory"
+	jobs "github.com/justusperillieux/durable-jobs"
+	"github.com/justusperillieux/durable-jobs/backend/memory"
+	messagingmemory "github.com/justusperillieux/messaging/memory"
 )
 
 // systemClock is the production jobs.Clock: it reads the wall clock.
@@ -121,7 +121,7 @@ distributed `distributed-coordination` backend for leases, and a real
 
 | Package | Purpose |
 |---|---|
-| `github.com/justusschock/durable-jobs` (package `jobs`) | Job model, `Store`/`Catalog`/`ScheduleStore` contracts, `DurableClient`, `Worker`, `Scheduler`, recovery engine, errors and events. |
+| `github.com/justusperillieux/durable-jobs` (package `jobs`) | Job model, `Store`/`Catalog`/`ScheduleStore` contracts, `DurableClient`, `Worker`, `Scheduler`, recovery engine, errors and events. |
 | `.../backend/memory` | Mutex-backed in-memory store for tests and local use. |
 | `.../backend/bolt` | Crash-safe bbolt store for single-process persistence, with a read-only inspection mode. |
 | `.../backend/postgres` | PostgreSQL store for multi-process and multi-replica deployments (nested module). |
@@ -217,7 +217,7 @@ repository, replaces it with `../..`; that replace directive has no effect on
 consumers. Release them in order:
 
 1. Tag the core module, `vX.Y.Z`.
-2. In `backend/postgres/go.mod`, require `github.com/justusschock/durable-jobs vX.Y.Z`,
+2. In `backend/postgres/go.mod`, require `github.com/justusperillieux/durable-jobs vX.Y.Z`,
    run `go mod tidy`, and merge.
 3. Tag `backend/postgres/vX.Y.Z` on that commit.
 
@@ -227,8 +227,8 @@ Use the same version for both modules.
 
 - Requirements and design decisions: [docs/README.md](docs/README.md) (PRD and
   ADRs).
-- API reference: [pkg.go.dev/github.com/justusschock/durable-jobs](https://pkg.go.dev/github.com/justusschock/durable-jobs)
-  and [the PostgreSQL module](https://pkg.go.dev/github.com/justusschock/durable-jobs/backend/postgres).
+- API reference: [pkg.go.dev/github.com/justusperillieux/durable-jobs](https://pkg.go.dev/github.com/justusperillieux/durable-jobs)
+  and [the PostgreSQL module](https://pkg.go.dev/github.com/justusperillieux/durable-jobs/backend/postgres).
 
 ## Contributing
 

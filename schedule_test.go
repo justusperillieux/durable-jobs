@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	jobs "github.com/justusschock/durable-jobs"
-	boltjobs "github.com/justusschock/durable-jobs/backend/bolt"
-	"github.com/justusschock/durable-jobs/backend/memory"
-	"github.com/justusschock/durable-jobs/storetest"
+	jobs "github.com/justusperillieux/durable-jobs"
+	boltjobs "github.com/justusperillieux/durable-jobs/backend/bolt"
+	"github.com/justusperillieux/durable-jobs/backend/memory"
+	"github.com/justusperillieux/durable-jobs/storetest"
 )
 
 // FR-JOBS-09, FR-JOBS-17

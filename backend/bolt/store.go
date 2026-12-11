@@ -12,9 +12,9 @@ import (
 	"sort"
 	"time"
 
-	coordination "github.com/justusschock/distributed-coordination"
-	jobs "github.com/justusschock/durable-jobs"
-	"github.com/justusschock/durable-jobs/internal/storestate"
+	coordination "github.com/justusperillieux/distributed-coordination"
+	jobs "github.com/justusperillieux/durable-jobs"
+	"github.com/justusperillieux/durable-jobs/internal/storestate"
 	bbolt "go.etcd.io/bbolt"
 )
 

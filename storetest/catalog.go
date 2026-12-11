@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	jobs "github.com/justusschock/durable-jobs"
+	jobs "github.com/justusperillieux/durable-jobs"
 )
 
 // RunCatalog executes the optional catalog contract against a fresh store for

@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	jobs "github.com/justusschock/durable-jobs"
-	boltjobs "github.com/justusschock/durable-jobs/backend/bolt"
-	"github.com/justusschock/durable-jobs/storetest"
+	jobs "github.com/justusperillieux/durable-jobs"
+	boltjobs "github.com/justusperillieux/durable-jobs/backend/bolt"
+	"github.com/justusperillieux/durable-jobs/storetest"
 	bbolt "go.etcd.io/bbolt"
 )
 
