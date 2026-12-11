@@ -5,7 +5,7 @@ go 1.25.0
 require (
 	github.com/justusperillieux/distributed-coordination v0.2.0
 	github.com/justusperillieux/messaging v0.2.0
-	github.com/justusperillieux/reconciliation v0.2.0
+	github.com/justusperillieux/reconciliation v0.3.0
 	go.etcd.io/bbolt v1.3.11
 )
 
