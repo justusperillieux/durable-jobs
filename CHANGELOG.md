@@ -13,8 +13,8 @@ While the major version is `0`, a minor release may break the API.
 - The module path is now `github.com/justusperillieux/durable-jobs`. Update imports
   from `github.com/justusschock/durable-jobs`.
 - Requires `github.com/justusperillieux/concurrency` v0.2.0, `github.com/justusperillieux/distributed-coordination` v0.2.0, `github.com/justusperillieux/messaging` v0.2.0 and `github.com/justusperillieux/reconciliation` v0.2.0, their first releases at the new path.
-- The nested modules (`backend/postgres`) move to the new path in a follow-up release
-  that requires this one.
+- `backend/postgres` moves to `github.com/justusperillieux/durable-jobs/backend/postgres`
+  and is released as `backend/postgres/v0.2.0`, requiring this release.
 
 ## [0.1.0] - 2026-10-18
 
