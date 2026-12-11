@@ -15,8 +15,8 @@ github.com/justusperillieux/distributed-coordination v0.2.0 h1:JGG3Hfty9R+E5umAM
 github.com/justusperillieux/distributed-coordination v0.2.0/go.mod h1:d30thGa31XrneFvMdf5LJJU1CtvfCCBYBaUZcSoX0xg=
 github.com/justusperillieux/messaging v0.2.0 h1:To4qhMMneFlW9uEm31BGSd58V7gISvqIve6wsqnmluA=
 github.com/justusperillieux/messaging v0.2.0/go.mod h1:9c93vnaWhELJv46r9Eck/Pj7O48Ydc+Qi73Np0yM6BM=
-github.com/justusperillieux/reconciliation v0.2.0 h1:dm/pcIDdxe+JjwBsr0jkwFIM8JA65RtGAt6pcSyocjc=
-github.com/justusperillieux/reconciliation v0.2.0/go.mod h1:PerQ9g9DtI9gNSbqAHYIglTiYvJ1JkAqi4ywHenEYWg=
+github.com/justusperillieux/reconciliation v0.3.0 h1:57SF8MojF7HRENALBGbmWdO2Rg11JxQKq3vdUsL4h2c=
+github.com/justusperillieux/reconciliation v0.3.0/go.mod h1:PerQ9g9DtI9gNSbqAHYIglTiYvJ1JkAqi4ywHenEYWg=
 github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=

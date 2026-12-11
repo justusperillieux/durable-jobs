@@ -16,6 +16,7 @@ single process with an embedded database to many replicas sharing PostgreSQL.
   never commit a result. `Run` polls; `RunOne` executes at most one job.
 - Retries with bounded exponential backoff (`RetryPolicy`, `RetryDelay`);
   handler panics and missing handlers are recorded as non-retryable failures.
+  A handler can return or wrap `ErrNonRetryable` for a terminal failure.
 - Cooperative cancellation of pending and running jobs.
 - `NewRecoveryEngine`: recovers expired attempts through a fenced
   compare-and-swap, built on `reconciliation`. It requeues jobs with attempts

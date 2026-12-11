@@ -5,7 +5,7 @@
 | Status | Accepted |
 | Implementation | Complete |
 | Owners | Justus Perillieux |
-| Related ADRs | ADR-0001 – ADR-0012 |
+| Related ADRs | ADR-0001 – ADR-0013 |
 | Last updated | 2026-12-11 |
 
 Recorded retrospectively for the first public release; describes the library
@@ -80,7 +80,7 @@ scheduled once or at fixed intervals. It builds on three sibling libraries:
 | FR-JOBS-03 | `Store.ClaimReady` atomically starts an attempt for the first claimable job of a queue — pending or retry-waiting, `AvailableAt` reached, every dependency succeeded — ordered by priority descending, `AvailableAt` ascending, ID ascending; otherwise it returns `ErrNoReadyJob`. | MUST |
 | FR-JOBS-04 | Heartbeat, completion, failure and recovery check the attempt generation and fencing token atomically with the write and return `ErrStaleAttempt` for an old attempt. Heartbeat deadlines and `UpdatedAt` never move backward. | MUST |
 | FR-JOBS-05 | `Worker` obtains the fencing token from a non-waiting per-queue claim lease, releases it after the claim, holds a kept-alive per-job execution lease while the handler runs, heartbeats every `HeartbeatInterval` with deadline now+`LeaseTTL`, and polls queues every `PollInterval`. If the execution lease is lost or the worker's context ends, it cancels the handler and records no terminal transition. | MUST |
-| FR-JOBS-06 | A handler success completes the job; a handler error records a retryable `handler_error` failure, retried after `RetryDelay` (bounded exponential backoff) until `MaxAttempts`; a panic records a non-retryable `handler_panic`; a missing handler records `handler_not_found`. | MUST |
+| FR-JOBS-06 | A handler success completes the job. A handler error records `handler_error`, retried after `RetryDelay` (bounded exponential backoff) until `MaxAttempts`. An error matching `ErrNonRetryable` is terminal. A panic records a non-retryable `handler_panic`, and a missing handler records `handler_not_found`. | MUST |
 | FR-JOBS-07 | Cancellation cancels pending and retry-waiting jobs immediately, marks running jobs so the worker cancels the handler's context and the attempt ends canceled, and rejects terminal jobs with `ErrInvalidTransition`. | MUST |
 | FR-JOBS-08 | `NewRecoveryEngine` recovers expired running attempts through a fenced compare-and-swap on attempt ID, fencing token and observed deadline, in deterministic order and bounded by `RecoverySpec.Limit`. A job with cancellation requested becomes canceled. Otherwise, a job with attempts left becomes immediately pending, and a job at or above `MaxAttempts` fails with code `attempt_expired`. Obsolete observations are idempotent successes. | MUST |
 | FR-JOBS-09 | `Scheduler.RunDue` enqueues each due schedule occurrence with ID `<schedule-id>/<due-unix-nano>` and `AvailableAt` at its due time, then advances interval schedules to the first due time strictly after now and disables one-shot schedules. Duplicate occurrences are tolerated, an enqueue failure does not advance the schedule, and `ScheduleStore` updates are revision-fenced. | MUST |
