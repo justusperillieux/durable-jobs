@@ -8,6 +8,10 @@ While the major version is `0`, a minor release may break the API.
 
 ## [Unreleased]
 
+### Added
+
+- `ErrNonRetryable` lets handlers mark a failure as terminal.
+
 ## [0.2.1] - 2026-12-11
 
 ### Fixed

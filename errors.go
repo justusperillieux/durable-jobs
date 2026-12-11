@@ -24,6 +24,9 @@ var (
 	// state does not allow, such as canceling a terminal job or moving a
 	// heartbeat deadline backward.
 	ErrInvalidTransition = errors.New("durable jobs: invalid transition")
+	// ErrNonRetryable marks a handler error that the worker should not retry.
+	// Return it directly or wrap it with the handler error.
+	ErrNonRetryable = errors.New("durable jobs: non-retryable handler error")
 	// ErrDependencyFailed reports a prerequisite job that failed or was
 	// canceled.
 	ErrDependencyFailed = errors.New("durable jobs: dependency failed")

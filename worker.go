@@ -202,7 +202,7 @@ func (worker *Worker) executeAttempt(ctx context.Context, attempt Attempt) error
 				return worker.fail(ctx, attempt, Failure{Code: "handler_panic", Message: "handler panicked", Retryable: false})
 			}
 			if outcome.err != nil {
-				return worker.fail(ctx, attempt, handlerFailure())
+				return worker.fail(ctx, attempt, handlerFailure(outcome.err))
 			}
 			return worker.complete(ctx, attempt, outcome.result)
 		case <-ticker.C:
@@ -318,8 +318,8 @@ func (worker *Worker) fail(ctx context.Context, attempt Attempt, failure Failure
 	return worker.publish(ctx, Event{Kind: kind, JobID: job.ID, AttemptID: attempt.ID, Queue: job.Queue, At: now, Failure: &failure})
 }
 
-func handlerFailure() Failure {
-	return Failure{Code: "handler_error", Message: "handler failed", Retryable: true}
+func handlerFailure(err error) Failure {
+	return Failure{Code: "handler_error", Message: "handler failed", Retryable: !errors.Is(err, ErrNonRetryable)}
 }
 
 func (worker *Worker) publish(ctx context.Context, event Event) error {

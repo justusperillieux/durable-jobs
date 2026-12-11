@@ -216,6 +216,14 @@ func TestWorkerRunOneHandlesSuccessErrorAndPanic(t *testing.T) {
 			wantRetryable: true,
 		},
 		{
+			name: "non-retryable error",
+			handler: func(context.Context, jobs.Job) (jobs.Result, error) {
+				return jobs.Result{}, errors.Join(errors.New("resource deleted"), jobs.ErrNonRetryable)
+			},
+			wantFail: 1,
+			wantCode: "handler_error",
+		},
+		{
 			name: "panic",
 			handler: func(context.Context, jobs.Job) (jobs.Result, error) {
 				panic("boom")
