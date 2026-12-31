@@ -15,8 +15,8 @@ require (
 	github.com/justusperillieux/concurrency v0.4.0 // indirect
 	github.com/justusperillieux/messaging v0.2.1 // indirect
 	github.com/justusperillieux/reconciliation v0.3.1 // indirect
-	golang.org/x/sync v0.17.0 // indirect
-	golang.org/x/text v0.29.0 // indirect
+	golang.org/x/sync v0.21.0 // indirect
+	golang.org/x/text v0.39.0 // indirect
 )
 
 replace github.com/justusperillieux/durable-jobs => ../..
